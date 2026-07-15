@@ -70,7 +70,7 @@ enum DateTimeRangePreset: string
             static::Next30Days => [ Carbon::now()->startOfDay(), Carbon::now()->addDays(29)->endOfDay() ],
             static::Next3Months => [ Carbon::now()->startOfDay(), Carbon::now()->addMonths(3)->subDay()->endOfDay() ],
             static::Next6Months => [ Carbon::now()->startOfDay(), Carbon::now()->addMonths(6)->subDay()->endOfDay() ],
-            static::AllTime => [ $start, Carbon::now()->endOfDay() ],
+            static::AllTime => [ $start, $currentMinute->copy() ],
             static::LastHour => [ $currentMinute->copy()->subHour()->addMinute(), $currentMinute->copy() ],
             static::NextHour => [ $currentMinute->copy(), $currentMinute->copy()->addHour()->subMinute() ],
             static::Last24Hours => [ $currentMinute->copy()->subDay()->addMinute(), $currentMinute->copy() ],

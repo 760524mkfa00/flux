@@ -95,7 +95,7 @@ class DateTimeRange extends CarbonPeriod
 
     public static function allTime($start)
     {
-        $instance = new static(Carbon::parse($start), Carbon::now());
+        $instance = new static(Carbon::parse($start), Carbon::now()->startOfMinute());
 
         $instance->preset = DateTimeRangePreset::AllTime;
 
